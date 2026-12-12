@@ -592,7 +592,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ------------------------------------------------------------------------
-  // 8. WEB3FORMS CONTACT FORM
+  // 8. CONTACT FORM
   // ------------------------------------------------------------------------
 
   const contactModal =
@@ -719,7 +719,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ------------------------------------------------------------------------
-  // 9. WEB3FORMS SUBMISSION
+  // 9. CONTACT FORM SUBMISSION
   // ------------------------------------------------------------------------
 
   if (contactForm) {
@@ -761,21 +761,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
 
+          const formData =
+            new FormData(
+              contactForm
+            );
+
           const response =
             await fetch(
-              'https://api.web3forms.com/submit',
+              '/api/contact',
               {
                 method: 'POST',
 
-                body:
-                  new FormData(
-                    contactForm
-                  ),
-
                 headers: {
-                  Accept:
-                    'application/json'
-                }
+                  Accept: 'application/json',
+                  'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                  name: formData.get('name'),
+                  email: formData.get('email'),
+                  message: formData.get('message'),
+                  botcheck: formData.get('botcheck') || ''
+                })
               }
             );
 
@@ -830,13 +837,15 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
 
           console.error(
-            'Web3Forms error:',
+            'Contact form error:',
             error
           );
 
 
           contactFormStatus.textContent =
-            'Something went wrong. Please try again.';
+            error instanceof Error
+              ? error.message
+              : 'Unable to send your message right now. Please try again.';
 
 
           contactFormStatus.classList.add(
