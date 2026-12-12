@@ -177,6 +177,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
+      if (
+        scrollTop + window.innerHeight >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        const lastSectionWithId =
+          Array.from(sections)
+            .reverse()
+            .find((section) => section.id);
+
+        if (lastSectionWithId) {
+          currentSectionId =
+            lastSectionWithId.id;
+        }
+      }
+
       navLinks.forEach((link) => {
         link.classList.remove('active');
 
